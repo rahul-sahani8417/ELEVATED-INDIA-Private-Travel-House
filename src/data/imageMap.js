@@ -1,6 +1,5 @@
 export const images = {
-  fallback:
-    "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80",
+  fallback: "/luxury_palace_stay.png",
 
   goa: {
     hero: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1600&q=80",
@@ -18,15 +17,15 @@ export const images = {
   },
 
   rajasthan: {
-    hero: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=80",
+    hero: "https://images.unsplash.com/photo-1598977123418-45f04b01fe1e?auto=format&fit=crop&w=1600&q=80",
     palace:
-      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80",
-    udaipur: "",
+      "/udaipur_lake_palace.png",
+    udaipur: "/dese.png",
     desert:
       "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80",
     fort: "https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1200&q=80",
     dinner:
-      "https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=1200&q=80",
+      "/palace_dining.png",
   },
 
   kerala: {
@@ -36,14 +35,14 @@ export const images = {
     backwater:
       "https://images.unsplash.com/photo-1589983846997-04788035bc5b?auto=format&fit=crop&w=1200&q=80",
     ayurveda:
-      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80",
+      "/ayurveda_wellness.png",
     tea: "https://images.unsplash.com/photo-1605469237567-a39930679526?auto=format&fit=crop&w=1200&q=80",
     spice:
       "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1200&q=80",
   },
 
   ladakh: {
-    hero: "https://images.unsplash.com/photo-1589793907316-f94025b46850?auto=format&fit=crop&w=1600&q=80",
+    hero: "https://i.pinimg.com/1200x/73/27/68/732768b65c1147afb4cdc40244c65140.jpg",
     mountain:
       "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
     monastery:
@@ -55,29 +54,26 @@ export const images = {
   },
 
   varanasi: {
-    hero: "https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=1600&q=80",
-    ghat: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=1200&q=80",
-    boat: "https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=1200&q=80",
+    hero: "/varanasi_hero.png",
+    ghat: "/varanasi_ghats.png",
+    boat: "/varanasi_sunrise_boats.png",
     ritual:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+      "/varanasi_ganga_aarti.png",
     temple:
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80",
+      "/varanasi_temple_rituals.png",
     evening:
-      "https://images.unsplash.com/photo-1561359313-0639aad49ca6?auto=format&fit=crop&w=1200&q=80",
+      "/varanasi_sacred_evening.png",
   },
 
   ranthambore: {
-    hero: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1600&q=80",
-    tiger:
-      "https://images.unsplash.com/photo-1534759846116-5799c33ce22a?auto=format&fit=crop&w=1200&q=80",
-    safari:
-      "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=1200&q=80",
-    lodge:
-      "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80",
-    forest:
-      "https://images.unsplash.com/photo-1566487097168-e91a4f38bee2?auto=format&fit=crop&w=1200&q=80",
+    hero: "/ranthambore_hero.png",
+    tiger: "/ranthambore_tiger.png",
+    safari: "/ranthambore_jeep.png",
+    lodge: "/ranthambore_lodge.png",
+    forest: "/ranthambore_elephant.png",
     naturalist:
-      "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80",
+    wildlife: "/ranthambore_deer.png",
   },
 
   train: {
@@ -85,7 +81,7 @@ export const images = {
     carriage:
       "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=80",
     dining:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80",
     station:
       "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80",
     route:
@@ -95,9 +91,8 @@ export const images = {
   },
 
   honeymoon: {
-    hero: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80",
-    dinner:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80",
+    hero: "/udaipur_lake_palace.png",
+    dinner: "/palace_dining.png",
     villa:
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
     sunset:
@@ -108,6 +103,6 @@ export const images = {
   },
 
   india: {
-    hero: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80",
+    hero: "/luxury_palace_stay.png",
   },
 };

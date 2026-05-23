@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Compass, Hotel, KeyRound, Map, Sparkles } from 'lucide-react';
 import { images } from '../data/imageMap.js';
+import PremiumEditorialSection from './PremiumEditorialSection.jsx';
 
 const reveal = {
   hidden: { opacity: 0, y: 34 },
@@ -25,7 +26,8 @@ const imageSet = {
   dinner: images.rajasthan.dinner,
   wellness: images.kerala.ayurveda,
   temple: images.varanasi.temple,
-  dance: 'https://images.unsplash.com/photo-1590845947670-c009801ffa74?auto=format&fit=crop&w=1200&q=80',
+  dance: '/cultural_immersion.png',
+  luxuryStay: '/luxury_palace_stay.png',
   boat: images.varanasi.boat,
   architecture: images.rajasthan.fort,
   nightPalace: images.train.hero
@@ -36,7 +38,7 @@ const processSteps = ['Consultation', 'Curation', 'Confirmation', 'Experience', 
 const lensItems = [
   ['Palace', images.rajasthan.hero],
   ['Tiger', images.ranthambore.hero],
-  ['Dance', 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80'],
+  ['Dance', imageSet.dance],
   ['Temple', imageSet.temple],
   ['Boat', imageSet.boat],
   ['Architecture', imageSet.architecture]
@@ -69,7 +71,7 @@ function PageSections({ page }) {
   const highlights = page.highlights || [];
   const experienceCards = [
     { title: 'Cultural Immersion', text: 'Step into traditions that are alive.', image: imageSet.dance, link: '/journal' },
-    { title: 'Luxury Stays', text: 'Stay exceptional. Stay unforgettable.', image: imageSet.palace, link: '/sanctuary/palace-hotels' },
+    { title: 'Luxury Stays', text: 'Stay exceptional. Stay unforgettable.', image: imageSet.luxuryStay, link: '/sanctuary/palace-hotels' },
     { title: 'Rare Dining', text: 'Dine where stories were created.', image: imageSet.dinner, link: '/contact' },
     { title: 'Wellness & Spa', text: 'Rejuvenate mind, body and soul.', image: imageSet.wellness, link: '/sanctuary/wellness-retreats' }
   ];
@@ -84,17 +86,15 @@ function PageSections({ page }) {
             <p>{intro.description}</p>
             <Link className="text-link" to="/contact">Begin Your Journey -&gt;</Link>
           </motion.div>
-          <div className="home-palace-composition">
-            <MotionImage src={imageSet.palace} alt="Rajasthan palace facade" className="home-palace-main" />
-            <MotionImage src={imageSet.udaipur} alt="Udaipur lake palace" className="home-palace-float" />
-            <MotionImage src={imageSet.safari} alt="Private safari in India" className="home-safari-float" />
-            <motion.div className="home-overlap-card" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.18 }}>
-              <span>Private India</span>
-              <p>Rare palace doors, wilderness encounters, and quiet cultural access.</p>
-            </motion.div>
+          <div className="home-palace-grid">
+            <MotionImage src={imageSet.palace} alt="Rajasthan palace facade" className="section-image-card" />
+            <MotionImage src={imageSet.udaipur} alt="Udaipur lake palace" className="section-image-card" />
+            <MotionImage src={imageSet.safari} alt="Private safari in India" className="section-image-card" />
           </div>
         </div>
       </section>
+
+      <PremiumEditorialSection pageId={page.id} />
 
       <section className="home-landscapes section-pad">
         <div className="container home-landscape-grid">

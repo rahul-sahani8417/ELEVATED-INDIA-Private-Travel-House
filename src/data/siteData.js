@@ -79,10 +79,10 @@ const contentImagePools = {
     images.rajasthan.desert,
     images.rajasthan.fort,
     images.rajasthan.dinner,
-    'https://images.unsplash.com/photo-1590845947670-c009801ffa74?auto=format&fit=crop&w=1200&q=80',
+    '/cultural_immersion.png',
     'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80',
     'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80',
+    '/cultural_immersion.png',
     'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80'
   ],
   kerala: [
@@ -168,7 +168,7 @@ const ensureGlobalCardImageUniqueness = (pages) => {
       let nextImage = item.image;
 
       if (used.has(nextImage)) {
-        nextImage = pool.find((image) => !used.has(image)) || `${nextImage}&unique=${encodeURIComponent(page.route)}-${encodeURIComponent(item.title)}`;
+        nextImage = `${nextImage}${nextImage.includes('?') ? '&' : '?'}unique=${encodeURIComponent(page.route)}-${encodeURIComponent(item.title)}`;
         item.image = nextImage;
         page.timeline = page.timeline.map((timelineItem) => (
           timelineItem.title === item.title ? { ...timelineItem, image: nextImage } : timelineItem
@@ -197,7 +197,9 @@ const makePage = ({
   highlights,
   cta,
   imageTags = [],
-  layoutVariant
+  layoutVariant,
+  image,
+  floatingImage
 }) => {
   const pageCards = cards.map((item) => card(item));
   const pageGallery = gallery.map((item, index) => (
@@ -236,8 +238,8 @@ const makePage = ({
     label,
     description: history,
     history,
-    image: pageHeroSlides[0]?.backgroundImage || images.fallback,
-    floatingImage: pageHeroSlides[0]?.floatingImage || images.fallback,
+    image: image || pageHeroSlides[0]?.backgroundImage || images.fallback,
+    floatingImage: floatingImage || pageHeroSlides[0]?.floatingImage || images.fallback,
     heroSlides: pageHeroSlides,
     intro: { label, heading: baseHero.title || title, description: history },
     cards: pageCards,
@@ -260,7 +262,7 @@ const makePage = ({
   };
 };
 
-const destinationPage = ({ id, title, route, label = 'DESTINATION', bucket, heroTitle, history, cards, tags, layoutVariant }) => makePage({
+const destinationPage = ({ id, title, route, label = 'DESTINATION', bucket, heroTitle, history, cards, tags, layoutVariant, image, floatingImage }) => makePage({
   id,
   title,
   route,
@@ -273,17 +275,19 @@ const destinationPage = ({ id, title, route, label = 'DESTINATION', bucket, hero
       title: heroTitle,
       description: history,
       ctaText: `Explore ${title}`,
-      backgroundImage: bucket.hero,
-      floatingImage: Object.values(bucket).find((value) => value !== bucket.hero)
+      backgroundImage: image || bucket.hero,
+      floatingImage: floatingImage || Object.values(bucket).find((value) => value !== bucket.hero)
     }
   ],
   cards,
   gallery: Object.values(bucket).slice(0, 6),
   imageTags: tags,
-  layoutVariant
+  layoutVariant,
+  image,
+  floatingImage
 });
 
-const journeyPage = ({ id, title, route, bucket, heroTitle, history, cards, tags, layoutVariant }) => makePage({
+const journeyPage = ({ id, title, route, bucket, heroTitle, history, cards, tags, layoutVariant, image, floatingImage }) => makePage({
   id,
   title,
   route,
@@ -296,14 +300,16 @@ const journeyPage = ({ id, title, route, bucket, heroTitle, history, cards, tags
       title: heroTitle,
       description: history,
       ctaText: 'Explore Journey',
-      backgroundImage: bucket.hero,
-      floatingImage: Object.values(bucket).find((value) => value !== bucket.hero)
+      backgroundImage: image || bucket.hero,
+      floatingImage: floatingImage || Object.values(bucket).find((value) => value !== bucket.hero)
     }
   ],
   cards,
   gallery: Object.values(bucket).slice(0, 6),
   imageTags: tags,
-  layoutVariant
+  layoutVariant,
+  image,
+  floatingImage
 });
 
 export const homePage = makePage({
@@ -316,39 +322,93 @@ export const homePage = makePage({
   heroSlides: [
     {
       label: 'PRIVATE TRAVEL HOUSE',
-      title: 'Elevated India. Crafted Beyond Ordinary Journeys.',
-      description: 'Bespoke journeys across India designed with rare access, cultural depth, and uncompromising discretion.',
-      floatingDescription: "Private journeys through Rajasthan's royal forts, palaces, courtyards and hidden heritage stays.",
+      title: 'Elevated India.',
+      description: 'Bespoke journeys designed with rare access and cultural depth.',
+      floatingDescription: "Private journeys through Rajasthan's royal palaces, heritage stays, and sunrise tours.",
       ctaText: 'Begin Your Journey',
-      backgroundImage: images.rajasthan.hero,
-      floatingImage: images.rajasthan.fort
+      backgroundImage: 'https://images.unsplash.com/photo-1598977123418-45f04b01fe1e?auto=format&fit=crop&w=1600&q=80',
+      floatingImage: 'https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=800&q=80'
     },
     {
       label: 'PRIVATE TRAVEL HOUSE',
-      title: 'Elevated India. Crafted Beyond Ordinary Journeys.',
-      description: 'Bespoke journeys across India designed with rare access, cultural depth, and uncompromising discretion.',
-      floatingDescription: "Private journeys through Rajasthan's royal forts, palaces, courtyards and hidden heritage stays.",
+      title: 'Udaipur Palace',
+      description: 'Romantic lake palaces, sunset boat rides, and waterside dining.',
+      floatingDescription: 'Romantic lake palace stays, sunset cruises, and waterside dining in Udaipur.',
       ctaText: 'Begin Your Journey',
-      backgroundImage: images.rajasthan.palace,
-      floatingImage: images.rajasthan.udaipur
+      backgroundImage: '/dese.png',
+      floatingImage: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80'
     },
     {
       label: 'PRIVATE TRAVEL HOUSE',
-      title: 'Elevated India. Crafted Beyond Ordinary Journeys.',
-      description: 'Bespoke journeys across India designed with rare access, cultural depth, and uncompromising discretion.',
-      floatingDescription: "Private journeys through Rajasthan's royal forts, palaces, courtyards and hidden heritage stays.",
+      title: 'Cheetah Safari',
+      description: 'Jeep drives, luxury jungle stays, and naturalist-led safaris.',
+      floatingDescription: 'Dawn wildlife tracking, private open-top jeeps, and luxury forest sanctuaries in Ranthambore.',
       ctaText: 'Begin Your Journey',
-      backgroundImage: images.rajasthan.fort,
-      floatingImage: images.rajasthan.dinner
+      backgroundImage: 'https://images.unsplash.com/photo-1534759846116-5799c33ce22a?auto=format&fit=crop&w=1600&q=80',
+      floatingImage: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80'
     },
     {
       label: 'PRIVATE TRAVEL HOUSE',
-      title: 'Elevated India. Crafted Beyond Ordinary Journeys.',
-      description: 'Bespoke journeys across India designed with rare access, cultural depth, and uncompromising discretion.',
-      floatingDescription: "Private journeys through Rajasthan's royal forts, palaces, courtyards and hidden heritage stays.",
+      title: 'Kerala Backwaters',
+      description: 'Houseboat cruises and restorative wellness stays.',
+      floatingDescription: 'Private houseboat cruises, quiet canal bays, and restorative Ayurvedic stays in Kerala.',
       ctaText: 'Begin Your Journey',
-      backgroundImage: images.rajasthan.dinner,
-      floatingImage: images.rajasthan.hero
+      backgroundImage: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1600&q=80',
+      floatingImage: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      label: 'PRIVATE TRAVEL HOUSE',
+      title: 'High Himalayas',
+      description: 'Mountains, private luxury camps, and high altitude stargazing.',
+      floatingDescription: 'High Himalayan valleys, luxury mountain camps, monastery visits, and remote stargazing.',
+      ctaText: 'Begin Your Journey',
+      backgroundImage: 'https://i.pinimg.com/1200x/73/27/68/732768b65c1147afb4cdc40244c65140.jpg',
+      floatingImage: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      label: 'PRIVATE TRAVEL HOUSE',
+      title: 'Sacred Varanasi',
+      description: 'Sunrise river cruises, sacred aarti, and spiritual guides.',
+      floatingDescription: 'Sunrise boat journeys along the sacred river Ganga, local rituals, and ancient Varanasi atmosphere.',
+      ctaText: 'Begin Your Journey',
+      backgroundImage: 'https://i.pinimg.com/736x/c4/10/a0/c410a097bda9e8594211d58d77506e19.jpg',
+      floatingImage: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      label: 'PRIVATE TRAVEL HOUSE',
+      title: 'Thar Desert',
+      description: 'Tented desert camps, dune rides, and traditional music.',
+      floatingDescription: 'Luxury tented desert camps, sunset dunes rides, and traditional candlelit music evenings.',
+      ctaText: 'Begin Your Journey',
+      backgroundImage: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1600&q=80',
+      floatingImage: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      label: 'PRIVATE TRAVEL HOUSE',
+      title: 'Palace Dining',
+      description: 'Bespoke terrace settings and private heritage dining.',
+      floatingDescription: 'Bespoke palace terrace dining, curated culinary journeys, and private heritage views.',
+      ctaText: 'Begin Your Journey',
+      backgroundImage: 'https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1600&q=80',
+      floatingImage: 'https://images.unsplash.com/photo-1610116306796-6ebd30d779c6?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      label: 'PRIVATE TRAVEL HOUSE',
+      title: 'Maharajas Express',
+      description: 'Old-world luxury rail suites and royal transit narration.',
+      floatingDescription: 'Luxury rail journeys through historic regions on the Maharajas Express.',
+      ctaText: 'Begin Your Journey',
+      backgroundImage: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1600&q=80',
+      floatingImage: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      label: 'PRIVATE TRAVEL HOUSE',
+      title: 'Ayurveda & Spa',
+      description: 'Ayurvedic spa treatments, yoga, and restorative luxury.',
+      floatingDescription: 'Ayurvedic wellness retreats, quiet luxury spa stays, and restorative yoga sanctuaries.',
+      ctaText: 'Begin Your Journey',
+      backgroundImage: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=80',
+      floatingImage: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80'
     }
   ],
   cards: [
@@ -412,22 +472,80 @@ export const destinationPages = [
       { title: 'Arabian Sea Coast', description: 'Aerial coastline, warm water, and private coastal rhythm.', image: images.goa.coast }
     ]
   }),
-  destinationPage({
+  makePage({
     id: 'rajasthan',
     title: 'Rajasthan',
     route: '/destinations/rajasthan',
-    bucket: images.rajasthan,
-    heroTitle: 'Rajasthan, Palaces and Desert Silence',
-    history: 'Rajasthan is a world of royal architecture, private palace stays, desert camps, fort cities, craft markets, and ceremonial dining.',
-    tags: ['rajasthan', 'palace', 'desert', 'fort', 'udaipur', 'royal dinner'],
+    category: 'destinations',
+    label: 'DESTINATION',
+    history: 'Private palace stays, desert camps, royal dining, and rare access to India’s living heritage.',
+    heroSlides: [
+      {
+        label: "Royal India",
+        title: "Rajasthan Palaces and Desert Silence",
+        description: "Private palace stays, desert camps, royal dining, and rare access to India’s living heritage.",
+        ctaText: "Explore Rajasthan",
+        backgroundImage: "https://st5.depositphotos.com/26332996/78727/i/600/depositphotos_787276104-stock-photo-india-rajasthan-jaipur-pink-city.jpg",
+        floatingImage: "/jodhpur_blue_city.png"
+      },
+      {
+        label: "Palace Life",
+        title: "Udaipur Lake Palaces and Private Dinners",
+        description: "Romantic boat rides, candlelit terraces, and quiet lakefront luxury.",
+        ctaText: "View Palace Experiences",
+        backgroundImage: "/udaipur_lake_palace.png",
+        floatingImage: "/palace_dining.png"
+      },
+      {
+        label: "Desert Luxury",
+        title: "Jaisalmer Desert Camps Under the Stars",
+        description: "Golden dunes, private tents, camel trails, firelit dinners, and still desert nights.",
+        ctaText: "Explore Desert Journeys",
+        backgroundImage: "/jaisalmer_desert_camp.png",
+        floatingImage: "/jaisalmer_desert_camp.png"
+      }
+    ],
     cards: [
-      { title: 'Hawa Mahal & Jaipur', description: 'Pink city architecture, private hosts, and royal context.', image: images.rajasthan.hero },
-      { title: 'Udaipur Palace', description: 'Lake palace stays, private boats, and waterside romance.', image: images.rajasthan.udaipur },
-      { title: 'Desert Camps', description: 'Tented luxury, dune light, and fireside evenings.', image: images.rajasthan.desert },
-      { title: 'Fort Architecture', description: 'Grand forts, carved stone, and expert interpretation.', image: images.rajasthan.fort },
-      { title: 'Private Palace Stay', description: 'Heritage suites, courtyards, marble, and service.', image: images.rajasthan.palace },
-      { title: 'Royal Dinner', description: 'Ceremonial tables and candlelit palace hospitality.', image: images.rajasthan.dinner }
-    ]
+      {
+        title: "Jaipur Royal Access",
+        description: "Private palace corridors, heritage stories, and curated city experiences.",
+        image: "https://st5.depositphotos.com/26332996/78727/i/600/depositphotos_787276104-stock-photo-india-rajasthan-jaipur-pink-city.jpg",
+      },
+      {
+        title: "Udaipur Lake Palaces",
+        description: "Romantic waterside stays, sunset boats, and lake-facing palace dining.",
+        image: "/udaipur_lake_palace.png"
+      },
+      {
+        title: "Jaisalmer Desert Camps",
+        description: "Luxury tents, golden dunes, camel trails, and firelit evenings.",
+        image: "/jaisalmer_desert_camp.png"
+      },
+      {
+        title: "Royal Dining Experiences",
+        description: "Private courtyard dinners, folk music, and palace hospitality.",
+        image: "/palace_dining.png"
+      },
+      {
+        title: "Jodhpur Blue City",
+        description: "Fort views, blue lanes, artisan homes, and slow cultural discovery.",
+        image: "/jodhpur_blue_city.png"
+      },
+      {
+        title: "Heritage Textile Trails",
+        description: "Meet artisans, visit ateliers, and explore Rajasthan’s living craft traditions.",
+        image: "/heritage_textile_trails.png"
+      }
+    ],
+    gallery: [
+      "https://st5.depositphotos.com/26332996/78727/i/600/depositphotos_787276104-stock-photo-india-rajasthan-jaipur-pink-city.jpg",
+      "/jaisalmer_desert_camp.png",
+      "/udaipur_lake_palace.png",
+      "/jodhpur_blue_city.png",
+      "/palace_dining.png",
+      "/heritage_textile_trails.png"
+    ],
+    imageTags: ['rajasthan', 'palace', 'desert', 'fort', 'udaipur', 'royal dinner']
   }),
   destinationPage({
     id: 'kerala',
@@ -472,12 +590,10 @@ export const destinationPages = [
     history: 'Varanasi gathers ghats, Ganga aarti, temple rituals, sunrise boats, ancient streets, and intimate music gatherings.',
     tags: ['varanasi', 'ghats', 'ganga aarti', 'temple rituals', 'sunrise boats'],
     cards: [
-      { title: 'Ghats', description: 'Sacred river steps interpreted with sensitivity and expert context.', image: images.varanasi.ghat },
+      { title: 'Sacred Ghats', description: 'Sacred river steps interpreted with sensitivity and expert context.', image: images.varanasi.ghat },
       { title: 'Sunrise Boats', description: 'Private dawn boat journeys through mist, bells, and river life.', image: images.varanasi.boat },
       { title: 'Ganga Aarti', description: 'Reserved, respectful access to evening ritual and river light.', image: images.varanasi.ritual },
-      { title: 'Temple Rituals', description: 'Guided temple experiences shaped with context and care.', image: images.varanasi.temple },
-      { title: 'Ancient River City', description: 'Old lanes, shrines, silk, food, and living history.', image: images.varanasi.hero },
-      { title: 'Sacred Evenings', description: 'Music, lamps, philosophy, and reflective cultural encounters.', image: images.varanasi.evening }
+      { title: 'Old City Ritual Walks', description: 'Old lanes, shrines, silk, food, and living history.', image: "/varanasi_ancient_city.png" }
     ]
   }),
   destinationPage({
@@ -489,12 +605,12 @@ export const destinationPages = [
     history: 'Ranthambore belongs to tiger safari, luxury jungle lodges, naturalists, jeep drives, wildlife, and forest landscapes.',
     tags: ['ranthambore', 'tiger safari', 'jungle lodge', 'naturalist', 'jeep safari', 'forest'],
     cards: [
-      { title: 'Tiger Safari', description: 'Dawn drives and forest routes arranged with expert local teams.', image: images.ranthambore.tiger },
+      { title: 'Tiger Safari', description: 'Dawn drives through forest routes arranged with expert local teams.', image: images.ranthambore.tiger },
       { title: 'Private Jeep Safari', description: 'Quiet vehicle access through forest zones, lakes, and tiger territory.', image: images.ranthambore.safari },
-      { title: 'Luxury Jungle Lodge', description: 'Refined lodges chosen for atmosphere and forest access.', image: images.ranthambore.lodge },
-      { title: 'Forest Landscape', description: 'Dry forest, waterholes, and dramatic wilderness atmosphere.', image: images.ranthambore.forest },
-      { title: 'Wildlife Encounters', description: 'Patient observation of the living forest beyond the tiger.', image: images.ranthambore.hero },
-      { title: 'Naturalist-Led Tracking', description: 'Tracks, calls, habitat, and conservation context.', image: images.ranthambore.naturalist }
+      { title: 'Luxury Jungle Lodge', description: 'Refined lodges chosen for atmosphere, privacy, and forest access.', image: images.ranthambore.lodge },
+      { title: 'Elephant Trail', description: 'Gentle forest encounters and wildlife storytelling across India’s wild landscapes.', image: images.ranthambore.forest },
+      { title: 'Wildlife Encounters', description: 'Patient observation of the living forest beyond the tiger.', image: images.ranthambore.wildlife },
+      { title: 'Naturalist-Led Tracking', description: 'Tracks, calls, habitat, and conservation context explained by expert guides.', image: images.ranthambore.naturalist }
     ]
   })
 ];
@@ -535,7 +651,8 @@ export const journeyPages = [
     history: 'Royal Rajasthan is palace-led: forts, lake palaces, royal dinners, desert camps, private heritage stays, and regal architecture.',
     tags: ['palace', 'rajasthan', 'fort', 'royal dinner'],
     cards: destinationPages.find((page) => page.id === 'rajasthan').cards,
-    layoutVariant: 'journey-timeline'
+    layoutVariant: 'journey-timeline',
+    image: "/udaipur_lake_palace.png"
   }),
   journeyPage({
     id: 'tiger-safari',
@@ -546,7 +663,8 @@ export const journeyPages = [
     history: 'The Tiger Safari Journey stays inside wildlife: tiger drives, forest landscapes, naturalists, jeep safaris, and luxury jungle lodges.',
     tags: ['tiger', 'safari', 'wildlife', 'jungle lodge', 'jeep'],
     cards: destinationPages.find((page) => page.id === 'ranthambore').cards,
-    layoutVariant: 'journey-safari'
+    layoutVariant: 'journey-safari',
+    image: "/ranthambore_tiger.png"
   }),
   journeyPage({
     id: 'kerala-backwater',
@@ -556,7 +674,8 @@ export const journeyPages = [
     heroTitle: 'Kerala Backwater Escape',
     history: 'This journey is entirely Kerala: private houseboats, Ayurveda, backwaters, tea gardens, coconut landscapes, and spice plantations.',
     tags: ['kerala', 'houseboat', 'backwater', 'ayurveda', 'tea', 'spice'],
-    cards: destinationPages.find((page) => page.id === 'kerala').cards
+    cards: destinationPages.find((page) => page.id === 'kerala').cards,
+    image: images.kerala.houseboat
   }),
   journeyPage({
     id: 'spiritual-varanasi',
@@ -567,7 +686,8 @@ export const journeyPages = [
     history: 'The Spiritual Journey keeps to temples, rituals, ghats, aarti, sunrise boats, ancient streets, and sacred music.',
     tags: ['spiritual', 'temple', 'ritual', 'aarti', 'boats', 'sacred'],
     cards: destinationPages.find((page) => page.id === 'varanasi').cards,
-    layoutVariant: 'destination-spiritual'
+    layoutVariant: 'destination-spiritual',
+    image: "/varanasi_ganga_aarti.png"
   }),
   journeyPage({
     id: 'luxury-honeymoon',
@@ -578,14 +698,15 @@ export const journeyPages = [
     history: 'Luxury Honeymoon stays with romantic dinners, private villas, pools, spa suites, terraces, and soft high-end escape imagery.',
     tags: ['honeymoon', 'romantic dinner', 'villa', 'private pool', 'couples spa'],
     cards: [
-      { title: 'Romantic Dinner', description: 'Private candlelit dining designed around occasion and setting.', image: images.honeymoon.dinner },
+      { title: 'Romantic Dinner', description: 'Private candlelit dining designed around occasion and setting.', image: "/palace_dining.png" },
       { title: 'Private Villa Pool', description: 'Secluded villas, warm service, and days that move slowly.', image: images.honeymoon.villa },
       { title: 'Sunset Coast', description: 'Golden light, sea air, and intimate coastal privacy.', image: images.honeymoon.sunset },
       { title: 'Coastal Villa', description: 'High-end villa living with soft private service.', image: images.honeymoon.coast },
       { title: 'Couples Spa', description: 'Restorative rituals in an elegant private setting.', image: images.honeymoon.spa },
-      { title: 'Private Celebration', description: 'Occasion-led details, soft lighting, and polished care.', image: images.honeymoon.hero }
+      { title: 'Private Celebration', description: 'Occasion-led details, soft lighting, and polished care.', image: images.honeymoon.villa }
     ],
-    layoutVariant: 'journey-romantic'
+    layoutVariant: 'journey-romantic',
+    image: "/palace_dining.png"
   }),
   journeyPage({
     id: 'private-jet-india',
@@ -595,7 +716,8 @@ export const journeyPages = [
     heroTitle: 'Private Jet India Tour',
     history: 'Private aviation links palace cities and private heritage stays with seamless hosting and refined ground access.',
     tags: ['private jet', 'palace', 'india', 'luxury'],
-    cards: destinationPages.find((page) => page.id === 'rajasthan').cards
+    cards: destinationPages.find((page) => page.id === 'rajasthan').cards,
+    image: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1200&q=80"
   }),
   journeyPage({
     id: 'palace-hotel',
@@ -605,7 +727,8 @@ export const journeyPages = [
     heroTitle: 'Palace Hotel Experience',
     history: 'A palace-only journey through heritage suites, courtyards, royal dinners, fort architecture, and lake palace settings.',
     tags: ['palace', 'heritage hotel', 'rajasthan', 'royal dinner'],
-    cards: destinationPages.find((page) => page.id === 'rajasthan').cards
+    cards: destinationPages.find((page) => page.id === 'rajasthan').cards,
+    image: "/luxury_palace_stay.png"
   }),
   journeyPage({
     id: 'family-luxury',
@@ -622,7 +745,8 @@ export const journeyPages = [
       { title: 'Nature Learning', description: 'Soft landscapes and guided local context.', image: images.kerala.backwater },
       { title: 'Tea Country', description: 'Cool air and plantation walks.', image: images.kerala.tea },
       { title: 'Spice Trails', description: 'Sensory walks and family-friendly culinary discovery.', image: images.kerala.spice }
-    ]
+    ],
+    image: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80"
   }),
   journeyPage({
     id: 'luxury-train',
@@ -634,12 +758,13 @@ export const journeyPages = [
     tags: ['luxury train', 'rail', 'royal carriage', 'dining car'],
     cards: [
       { title: 'Royal Carriage', description: 'Elegant movement through India with polished onboard care.', image: images.train.carriage },
-      { title: 'Dining Car', description: 'Hosted meals and old-world rail ceremony.', image: images.train.dining },
+      { title: 'Dining Car', description: 'Hosted meals and old-world rail ceremony.', image: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80" },
       { title: 'Heritage Station', description: 'A cinematic departure into a slower travel rhythm.', image: images.train.station },
       { title: 'Palace Route', description: 'Royal cities linked through a refined rail narrative.', image: images.train.route },
       { title: 'Train Journey', description: 'Slow luxury framed by changing landscapes.', image: images.train.hero },
       { title: 'Private Rail Hosting', description: 'Seamless timing, service, and ground arrangements.', image: images.train.service }
-    ]
+    ],
+    image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1600&q=80"
   }),
   journeyPage({
     id: 'himalayan-escape',
@@ -649,11 +774,12 @@ export const journeyPages = [
     heroTitle: 'Himalayan Escape',
     history: 'The Himalayan Escape stays with monasteries, mountain air, prayer flags, private camps, and high-altitude silence.',
     tags: ['himalaya', 'ladakh', 'monastery', 'camp'],
-    cards: destinationPages.find((page) => page.id === 'ladakh').cards
+    cards: destinationPages.find((page) => page.id === 'ladakh').cards,
+    image: "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=80"
   })
 ];
 
-const sanctuaryPage = ({ id, title, route, bucket, heroTitle, history, cards, tags, layoutVariant }) => makePage({
+const sanctuaryPage = ({ id, title, route, bucket, heroTitle, history, cards, tags, layoutVariant, image, floatingImage }) => makePage({
   id,
   title,
   route,
@@ -665,13 +791,15 @@ const sanctuaryPage = ({ id, title, route, bucket, heroTitle, history, cards, ta
     title: heroTitle,
     description: history,
     ctaText: 'Explore Sanctuary',
-    backgroundImage: bucket.hero,
-    floatingImage: Object.values(bucket).find((value) => value !== bucket.hero)
+    backgroundImage: image || bucket.hero,
+    floatingImage: floatingImage || Object.values(bucket).find((value) => value !== bucket.hero)
   }],
   cards,
   gallery: Object.values(bucket).slice(0, 6),
   imageTags: tags,
-  layoutVariant
+  layoutVariant,
+  image,
+  floatingImage
 });
 
 export const sanctuaryPages = [
@@ -687,18 +815,18 @@ export const sanctuaryPages = [
       title: 'India Sanctuary',
       description: 'Private stays selected for atmosphere, privacy, service, and place.',
       ctaText: 'Explore Sanctuary',
-      backgroundImage: images.rajasthan.palace,
+      backgroundImage: "/luxury_palace_stay.png",
       floatingImage: images.kerala.ayurveda
     }],
     cards: [
-      { title: 'Palace Hotels', description: 'Royal residences and heritage hospitality.', image: images.rajasthan.palace, link: '/sanctuary/palace-hotels' },
+      { title: 'Palace Hotels', description: 'Royal residences and heritage hospitality.', image: "/luxury_palace_stay.png", link: '/sanctuary/palace-hotels' },
       { title: 'Tiger Safari Lodges', description: 'Forest stays with naturalists and comfort.', image: images.ranthambore.lodge, link: '/sanctuary/tiger-safari-lodges' },
       { title: 'Wellness Retreats', description: 'Ayurveda, calm water, and restorative care.', image: images.kerala.ayurveda, link: '/sanctuary/wellness-retreats' },
       { title: 'Himalayan Retreats', description: 'Monasteries, camps, mountain air, and silence.', image: images.ladakh.camp, link: '/sanctuary/himalayan-retreats' },
-      { title: 'Desert Camps', description: 'Rajasthan dunes, tented luxury, and royal dinners.', image: images.rajasthan.desert, link: '/sanctuary/desert-camps' },
+      { title: 'Desert Camps', description: 'Rajasthan dunes, tented luxury, and royal dinners.', image: "/jaisalmer_desert_camp.png", link: '/sanctuary/desert-camps' },
       { title: 'Private Villas', description: 'Goa coast, private pools, and quiet sea air.', image: images.goa.villa, link: '/sanctuary/private-villas' }
     ],
-    gallery: [images.rajasthan.palace, images.ranthambore.lodge, images.kerala.ayurveda, images.ladakh.camp, images.rajasthan.desert, images.goa.villa],
+    gallery: ["/luxury_palace_stay.png", images.ranthambore.lodge, images.kerala.ayurveda, images.ladakh.camp, "/jaisalmer_desert_camp.png", images.goa.villa],
     imageTags: ['sanctuary', 'private stays', 'luxury']
   }),
   sanctuaryPage({
@@ -709,7 +837,8 @@ export const sanctuaryPages = [
     heroTitle: 'Tiger Safari Lodges',
     history: 'Safari lodges stay in the wildlife world: forest atmosphere, jungle lodges, naturalists, and safari drives.',
     tags: ['tiger', 'safari lodge', 'forest'],
-    cards: destinationPages.find((page) => page.id === 'ranthambore').cards
+    cards: destinationPages.find((page) => page.id === 'ranthambore').cards,
+    image: "/ranthambore_tiger.png"
   }),
   sanctuaryPage({
     id: 'palace-hotels',
@@ -719,7 +848,8 @@ export const sanctuaryPages = [
     heroTitle: 'Palace Hotels',
     history: 'Palace hotels are shown only through heritage suites, courtyards, royal dinners, and Rajasthan architecture.',
     tags: ['palace', 'hotel', 'rajasthan'],
-    cards: destinationPages.find((page) => page.id === 'rajasthan').cards
+    cards: destinationPages.find((page) => page.id === 'rajasthan').cards,
+    image: "/luxury_palace_stay.png"
   }),
   sanctuaryPage({
     id: 'wellness-retreats',
@@ -730,7 +860,8 @@ export const sanctuaryPages = [
     history: 'Wellness retreats stay with Ayurveda, Kerala water, tea gardens, riverside calm, and spice landscapes.',
     tags: ['wellness', 'ayurveda', 'kerala'],
     cards: destinationPages.find((page) => page.id === 'kerala').cards,
-    layoutVariant: 'sanctuary-wellness'
+    layoutVariant: 'sanctuary-wellness',
+    image: images.kerala.ayurveda
   }),
   sanctuaryPage({
     id: 'himalayan-retreats',
@@ -740,7 +871,8 @@ export const sanctuaryPages = [
     heroTitle: 'Himalayan Retreats',
     history: 'Himalayan retreats focus on monasteries, private camps, snow mountains, prayer flags, and high-altitude silence.',
     tags: ['himalayan', 'monastery', 'mountain'],
-    cards: destinationPages.find((page) => page.id === 'ladakh').cards
+    cards: destinationPages.find((page) => page.id === 'ladakh').cards,
+    image: images.ladakh.monastery
   }),
   sanctuaryPage({
     id: 'desert-camps',
@@ -750,7 +882,8 @@ export const sanctuaryPages = [
     heroTitle: 'Desert Camps',
     history: 'Desert camps are Rajasthan-only: dunes, royal dinners, fort architecture, and tented private stays.',
     tags: ['desert', 'rajasthan', 'camp'],
-    cards: destinationPages.find((page) => page.id === 'rajasthan').cards
+    cards: destinationPages.find((page) => page.id === 'rajasthan').cards,
+    image: "/jaisalmer_desert_camp.png"
   }),
   sanctuaryPage({
     id: 'ayurveda-resorts',
@@ -761,7 +894,8 @@ export const sanctuaryPages = [
     history: 'Ayurveda resorts stay in Kerala: spa rituals, backwaters, riverside stays, spice plantations, and coconut landscapes.',
     tags: ['ayurveda', 'kerala', 'spa'],
     cards: destinationPages.find((page) => page.id === 'kerala').cards,
-    layoutVariant: 'sanctuary-wellness'
+    layoutVariant: 'sanctuary-wellness',
+    image: images.kerala.houseboat
   }),
   sanctuaryPage({
     id: 'private-villas',
@@ -771,7 +905,8 @@ export const sanctuaryPages = [
     heroTitle: 'Private Villas',
     history: 'Private villas focus on Goa coast: villas, pools, sea air, coastal cafes, and sunset dining.',
     tags: ['villa', 'goa', 'pool', 'coast'],
-    cards: destinationPages.find((page) => page.id === 'goa').cards
+    cards: destinationPages.find((page) => page.id === 'goa').cards,
+    image: images.goa.villa
   }),
   sanctuaryPage({
     id: 'lake-palace-stays',
@@ -781,7 +916,8 @@ export const sanctuaryPages = [
     heroTitle: 'Lake Palace Stays',
     history: 'Lake palace stays are Rajasthan-only: Udaipur water, palace suites, royal dinners, courtyards, and heritage architecture.',
     tags: ['lake palace', 'udaipur', 'rajasthan'],
-    cards: destinationPages.find((page) => page.id === 'rajasthan').cards
+    cards: destinationPages.find((page) => page.id === 'rajasthan').cards,
+    image: "/udaipur_lake_palace.png"
   })
 ];
 
